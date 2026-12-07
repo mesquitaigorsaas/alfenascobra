@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alfenas Cobra · Quem responde pela cidade</title>
+<meta name="description" content="Prefeito, vice e vereadores de Alfenas-MG (mandato 2025–2028): partidos, cargos, projetos de lei e a quem cobrar cada problema da cidade.">
+<meta property="og:title" content="Alfenas Cobra · Quem responde pela cidade">
+<meta property="og:description" content="Prefeito, vice e os 12 vereadores de Alfenas-MG: quem são, partido, projetos e a quem cobrar.">
+<style>
+  :root{
+    --ink:#16181d; --ink-2:#4a4f5a; --ink-3:#7a808c;
+    --paper:#faf8f3; --card:#ffffff; --line:#e4e0d6;
+    --accent:#e8b400; --accent-ink:#5c4500; --alert:#c2410c;
+    --exec:#1d4ed8; --leg:#047857;
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --ink:#f1efe9; --ink-2:#c3c0b8; --ink-3:#8d8a83;
+      --paper:#121316; --card:#1b1d22; --line:#2c2f36;
+      --accent:#f5c518; --accent-ink:#f5c518; --alert:#fb923c;
+      --exec:#93b4ff; --leg:#5fd4a8;
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  a{color:inherit}
+  .wrap{max-width:760px;margin:0 auto;padding:0 18px}
+
+  header.hero{background:var(--ink);color:#fff;padding:36px 0 30px;border-bottom:6px solid var(--accent)}
+  @media (prefers-color-scheme: dark){ header.hero{background:#000} }
+  .brand{display:inline-block;font-weight:900;letter-spacing:.06em;text-transform:uppercase;
+    background:var(--accent);color:#16181d;padding:4px 10px;border-radius:6px;font-size:13px}
+  h1{font-size:clamp(28px,7vw,42px);line-height:1.1;margin:14px 0 10px;font-weight:850;letter-spacing:-.01em}
+  .hero p{margin:0;color:#d6d3cb;max-width:56ch}
+  .stamp{margin-top:16px;font-size:13px;color:#a9a59c}
+
+  nav.jump{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+  nav.jump .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+  nav.jump a{white-space:nowrap;text-decoration:none;font-size:14px;font-weight:600;color:var(--ink-2);
+    padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+  nav.jump a:hover{color:var(--ink)}
+
+  section,footer{padding:34px 0 6px;scroll-margin-top:60px}
+  h2{font-size:22px;margin:0 0 6px;font-weight:800}
+  .lead{color:var(--ink-2);margin:0 0 18px}
+
+  .notice{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);
+    border-radius:var(--radius);padding:16px 18px;margin-top:26px}
+  .notice strong{display:block;margin-bottom:4px}
+  .notice p{margin:0;color:var(--ink-2)}
+
+  .grid{display:grid;gap:12px}
+  @media (min-width:620px){ .grid.two{grid-template-columns:1fr 1fr} }
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+  .role{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .role.exec{color:var(--exec)} .role.leg{color:var(--leg)}
+  .name{font-size:19px;font-weight:800;margin:4px 0 0;line-height:1.25}
+  .full{font-size:14px;color:var(--ink-3);margin:2px 0 10px}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+  .pill{font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--ink-2)}
+  .pill.party{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .card ul{margin:0;padding-left:18px;color:var(--ink-2);font-size:14.5px}
+  .card li{margin:4px 0}
+  .card li b{color:var(--ink)}
+  .tag{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;
+    padding:1px 6px;border-radius:4px;margin-right:4px;vertical-align:1px;background:var(--line);color:var(--ink-2)}
+  .none{color:var(--ink-3);font-size:14.5px;margin:0}
+  .note{font-size:13.5px;color:var(--ink-3);margin:10px 0 0}
+
+  .filters{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+  .filters button{font:inherit;font-size:14px;font-weight:600;cursor:pointer;padding:7px 13px;border-radius:999px;
+    border:1px solid var(--line);background:var(--card);color:var(--ink-2)}
+  .filters button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#16181d}
+  .card[hidden]{display:none}
+
+  table.who{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;font-size:14.5px}
+  table.who th,table.who td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  table.who th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-3);font-weight:700}
+  table.who tr:last-child td{border-bottom:0}
+  table.who td:first-child{font-weight:700;color:var(--ink);width:34%}
+  table.who td{color:var(--ink-2)}
+
+  .gap{border-left-color:var(--alert)}
+  .gap strong{color:var(--alert)}
+
+  ol.changes{padding-left:20px;color:var(--ink-2);margin:0}
+  ol.changes li{margin:8px 0}
+
+  footer{margin-top:40px;padding:28px 0 46px;border-top:1px solid var(--line);color:var(--ink-3);font-size:13.5px}
+  footer ul{padding-left:18px;margin:8px 0 16px}
+  footer li{margin:3px 0}
+  footer a{color:var(--ink-2)}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="brand">Alfenas Cobra</span>
+    <h1>Quem responde pela cidade</h1>
+    <p>O prefeito, o vice e os 12 vereadores de Alfenas-MG. Veja o partido de cada um, o cargo, os projetos apresentados e a quem cobrar cada problema da rua.</p>
+    <div class="stamp">Atualizado em 07/12/2026 · dados de fontes oficiais, listadas no fim da página</div>
+  </div>
+</header>
+
+<nav class="jump" aria-label="Seções">
+  <div class="wrap">
+    <a href="#cobrar">A quem cobrar</a>
+    <a href="#executivo">Prefeitura</a>
+    <a href="#camara">Vereadores</a>
+    <a href="#lacunas">O que falta</a>
+    <a href="#mudancas">Mudanças</a>
+    <a href="#fontes">Fontes</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <div class="notice">
+    <strong>Mandato de todos: 01/01/2025 a 31/12/2028</strong>
+    <p>A eleição de 2026 não escolheu prefeito nem vereadores. Os nomes abaixo continuam responsáveis em 2027 e 2028. A próxima eleição municipal é em outubro de 2028. Em 2027 só muda a Mesa Diretora da Câmara (presidente e secretários).</p>
+  </div>
+
+  <section id="cobrar">
+    <h2>A quem cobrar</h2>
+    <p class="lead">A <b>Prefeitura executa</b>: faz a obra, recolhe o lixo, sinaliza a rua e cuida dos animais. A <b>Câmara fiscaliza</b> o prefeito e cria leis. Marque os dois.</p>
+    <table class="who">
+      <thead><tr><th>Problema</th><th>Vereadores com projeto</th></tr></thead>
+      <tbody>
+        <tr><td>Trânsito</td><td>Thalles Gomes, Matheus Paccini, Jefferson Guigui, Cirlei</td></tr>
+        <tr><td>Obras</td><td>Gilmar Costa, Idalina do Santa Rita</td></tr>
+        <tr><td>Lixo e limpeza</td><td>Matheus Paccini, Cirlei, Gilmar Costa</td></tr>
+        <tr><td>Animais</td><td>Thalles Gomes, Márcio Dunga</td></tr>
+        <tr><td>Saúde</td><td>Gilmar Costa, Cirlei, Márcio Dunga, Rodolfo Inácio</td></tr>
+        <tr><td>Calçadas e iluminação</td><td>Nenhum projeto encontrado em 2025–2026</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="executivo">
+    <h2>Prefeitura (Poder Executivo)</h2>
+    <p class="lead">Responde pela execução: obras, buracos, lixo, calçadas públicas, sinalização e zoonoses.</p>
+    <div class="grid two">
+      <article class="card">
+        <div class="role exec">Prefeito</div>
+        <h3 class="name">Fábio da Oncologia</h3>
+        <p class="full">Fábio Marques Florêncio</p>
+        <div class="meta"><span class="pill party">PT</span><span class="pill">2025–2028</span></div>
+        <ul>
+          <li>Reeleito em 2024 com <b>21.322 votos (50,99%)</b>.</li>
+          <li>Já era prefeito desde abril de 2022.</li>
+          <li>Plano de governo registrado no <a href="https://divulgacandcontas.tse.jus.br" target="_blank" rel="noopener">DivulgaCand (TSE)</a>.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <div class="role exec">Vice-Prefeito</div>
+        <h3 class="name">Eliacim Lourenço</h3>
+        <p class="full">Eliacim do Carmo Lourenço</p>
+        <div class="meta"><span class="pill party">PCdoB</span><span class="pill">2025–2028</span></div>
+        <ul>
+          <li>Eleito na mesma chapa do prefeito em 2024.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="camara">
+    <h2>Câmara Municipal (Poder Legislativo)</h2>
+    <p class="lead">Os 12 vereadores fiscalizam o prefeito e votam as leis. Filtre pelo tema que você quer cobrar.</p>
+
+    <div class="filters" role="group" aria-label="Filtrar por tema">
+      <button type="button" data-f="todos" aria-pressed="true">Todos</button>
+      <button type="button" data-f="transito" aria-pressed="false">Trânsito</button>
+      <button type="button" data-f="obras" aria-pressed="false">Obras</button>
+      <button type="button" data-f="lixo" aria-pressed="false">Lixo</button>
+      <button type="button" data-f="animais" aria-pressed="false">Animais</button>
+      <button type="button" data-f="saude" aria-pressed="false">Saúde</button>
+    </div>
+
+    <div class="grid two" id="vereadores">
+
+      <article class="card" data-t="transito lixo">
+        <div class="role leg">Presidente da Câmara</div>
+        <h3 class="name">Matheus Paccini</h3>
+        <p class="full">Matheus Paccini Pereira</p>
+        <div class="meta"><span class="pill party">PDT</span><span class="pill">2025–2028</span></div>
+        <ul>
+          <li><span class="tag">Trânsito</span><b>PL 26/2025</b>: educação para o trânsito nas escolas públicas</li>
+          <li><span class="tag">Trânsito</span><b>PL 45/2026</b>: transparência e critérios para os radares*</li>
+          <li><span class="tag">Lixo</span><b>PL 48/2026</b>: proíbe queimar lixo</li>
+          <li><b>PL 15/2026</b>: proteção às mulheres no serviço público</li>
+        </ul>
+      </article>
+
+      <article class="card" data-t="transito">
+        <div class="role leg">Vice-Presidente</div>
+        <h3 class="name">Jefferson Guigui</h3>
+        <p class="full">Jefferson dos Reis Padilha Gonçalves</p>
+        <div class="meta"><span class="pill party">DC</span><span class="pill">2025–2028</span></div>
+        <ul>
+          <li><span class="tag">Trânsito</span><b>PL 67/2026</b>: semáforos com contador regressivo*</li>
+          <li><span class="tag">Trânsito</span><b>PL 2/2025</b>: Dia Municipal do Motociclista (aprovado)</li>
+          <li><b>PL 60/2025</b>: gestão digital dos cemitérios</li>
+        </ul>
+      </article>
+
+      <article class="card" data-t="transito animais saude">
+        <div class="role leg">1º Secretário</div>
+        <h3 class="name">Thalles Gomes</h3>
+        <p class="full">Thalles Silva Gomes</p>
+        <div class="meta"><span class="pill party">PSDB</span><span class="pill">2025–2028</span></div>
+        <ul>
+          <li><span class="tag">Trânsito</span><b>PL 29/2026</b>: regras para bicicletas motorizadas e patinetes elétricos</li>
+          <li><span class="tag">Trânsito</span><b>PL 32/2026</b>: dinheiro das multas aplicado na segurança viária</li>
+          <li><span class="tag">Animais</span><b>PL 32/2025</b>: resgate obrigatório de animais atropelados</li>
+          <li><span class="tag">Animais</span><b>PL 52/2025</b>: bem-estar dos cavalos em desfiles</li>
+          <li><span class="tag">Saúde</span><b>PL 83/2025</b>: saúde funcionando nos feriados prolongados</li>
+        </ul>
+      </article>
+
+      <article class="card" data-t="saude">
+        <div class="role leg">2º Secretário</div>
+        <h3 class="name">Rodolfo Inácio</h3>
+        <p class="full">Rodolfo Inácio da Freiria</p>
+        <div class="meta"><span class="pill party">PT</span><span class="pill">2025–2028</span></div>
+        <ul>
+          <li><span class="tag">Saúde</span><b>PL 12/2026</b> (coautor): coleta de sangue e vacina em casa para pessoas com TEA e Down (aprovado)</li>
+          <li><b>PL 37/2025</b>: Dia do Idoso</li>
+          <li><b>PL 44/2025</b>: nome de rua</li>
+        </ul>
+      </article>
+
+      <article class="card" data-t="obras lixo saude">
+        <div class="role leg">Vereador</div>
+        <h3 class="name">Gilmar Costa</h3>
+        <p class="full">Gilmar Costa da Silva</p>
+        <div class="meta"><span class="pill party">PL</span><span class="pill">2025–2028</span></div>
+        <ul>
+          <li><span class="tag">Obras</span><b>PL 16/2026</b>: QR Code nas placas de obras públicas</li>
+          <li><span class="tag">Lixo</span><b>PL 64/2026</b>: Dia do Gari e dos Recicladores</li>
+          <li><span class="tag">Saúde</span><b>PL 47/2026</b>: divulgar remédios disponíveis e em falta</li>
+          <li><span class="tag">Saúde</span><b>PL 54/2025</b>: lista de espera da saúde pública</li>
+          <li><span class="tag">Saúde</span><b>PL 2/2026</b>: Janeiro Branco, saúde mental (aprovado)</li>
+        </ul>
+      </article>
+
+      <article class="card" data-t="obras">
+        <div class="role leg">Vereadora</div>
+        <h3 class="name">Idalina do Santa Rita</h3>
+        <p class="full">Maria Idalina da Silva</p>
+        <div class="meta"><span class="pill party">PL</span><span class="pill">2025–2028</span></div>
+        <ul>
+          <li><span class="tag">Obras</span><b>PL 16/2026</b> (coautora): QR Code nas placas de obras públicas</li>
+        </ul>
+        <p class="note">Nenhum projeto de autoria só dela encontrado.</p>
+      </article>
+
+      <article class="card" data-t="transito lixo saude">
+        <div class="role leg">Vereador</div>
+        <h3 class="name">Cirlei</h3>
+        <p class="full">Cirlei José de Carvalho</p>
+        <div class="meta"><span class="pill party">PMB</span><span class="pill">2025–2028</span></div>
+        <ul>
+          <li><span class="tag">Trânsito</span><b>PL 53/2025</b>: motoristas de aplicativo e motoboys no Conselho de Trânsito</li>
+          <li><span class="tag">Lixo</span><b>PL 70/2025</b>: sacos transparentes para recicláveis</li>
+          <li><span class="tag">Lixo</span><b>PL 79/2025</b>: campanha sobre reciclagem</li>
+          <li><span class="tag">Saúde</span><b>PL 1/2026</b>: teste de glicemia na triagem de urgência</li>
+        </ul>
+      </article>
+
+      <article class="card" data-t="animais saude">
+        <div class="role leg">Vereador</div>
+        <h3 class="name">Márcio Dunga</h3>
+        <p class="full">Márcio Fernando Costa</p>
+        <div class="meta"><span class="pill party">União Brasil</span><span class="pill">desde 2025</span></div>
+        <ul>
+          <li><span class="tag">Animais</span><b>PL 61/2026</b>: Dia Municipal do Protetor Animal</li>
+          <li><span class="tag">Saúde</span><b>PL 12/2026</b>: coleta de sangue e vacina em casa para pessoas com TEA e Down (aprovado)</li>
+        </ul>
+        <p class="note">Suplente, assumiu a vaga de Pedrinho Minas Acontece em 2025.</p>
+      </article>
+
+      <article class="card" data-t="">
+        <div class="role leg">Vereador</div>
+        <h3 class="name">Braz da Máquina</h3>
+        <p class="full">Braz Fernando da Silva</p>
+        <div class="meta"><span class="pill party">Republicanos</span><span class="pill">2025–2028</span></div>
+        <ul>
+          <li><b>PL 4/2025</b>: Dia da Cavalgada (aprovado)</li>
+        </ul>
+      </article>
+
+      <article class="card" data-t="">
+        <div class="role leg">Vereador</div>
+        <h3 class="name">Ednilson</h3>
+        <p class="full">Ednilson Francisco Neto</p>
+        <div class="meta"><span class="pill party">NOVO</span><span class="pill">2025–2028</span></div>
+        <ul>
+          <li><b>PL 18/2025</b> (coautor): Estatuto da pessoa com TEA</li>
+        </ul>
+        <p class="note">Nenhum projeto de autoria só dele encontrado.</p>
+      </article>
+
+      <article class="card" data-t="">
+        <div class="role leg">Vereador</div>
+        <h3 class="name">Ratinho</h3>
+        <p class="full">Evanilson Pereira de Andrade</p>
+        <div class="meta"><span class="pill party">PP</span><span class="pill">2025–2028</span></div>
+        <p class="none">Nenhum projeto de lei encontrado em 2025–2026.</p>
+      </article>
+
+      <article class="card" data-t="">
+        <div class="role leg">Vereadora · Líder do Governo</div>
+        <h3 class="name">Marina Gissi</h3>
+        <p class="full">Marina Gissi de Oliveira</p>
+        <div class="meta"><span class="pill party">PT</span><span class="pill">desde 16/07/2026</span></div>
+        <p class="none">Ainda sem projeto de lei registrado.</p>
+        <p class="note">Suplente, assumiu após o falecimento do vereador Zé Batista.</p>
+      </article>
+
+    </div>
+    <p class="note" id="vazio" hidden>Nenhum vereador com projeto nesse tema.</p>
+    <p class="note">* Autoria deduzida dos dados do sistema da Câmara. Confira no SAPL antes de citar.</p>
+  </section>
+
+  <section id="lacunas">
+    <h2>O que ninguém propôs</h2>
+    <div class="notice gap">
+      <strong>Sem projetos em 2025–2026</strong>
+      <p>Não encontramos nenhum projeto de lei sobre <b>calçadas</b>, <b>iluminação pública</b> ou <b>castração de animais</b>.</p>
+    </div>
+  </section>
+
+  <section id="mudancas">
+    <h2>Mudanças na Câmara</h2>
+    <ol class="changes">
+      <li><b>Maio de 2025:</b> Pedrinho Minas Acontece (Pedro Alencar Azevedo, União Brasil) teve o mandato cassado por quebra de decoro, por 10 votos a 0. Márcio Dunga assumiu em definitivo.</li>
+      <li><b>Maio de 2026:</b> morreu o vereador Zé Batista (José Batista Neto, PT). Marina Gissi tomou posse em 16/07/2026.</li>
+      <li><b>2027:</b> a Câmara elege a nova Mesa Diretora para 2027–2028. Esta página será atualizada.</li>
+    </ol>
+  </section>
+
+  <footer id="fontes">
+    <strong>Fontes oficiais e imprensa</strong>
+    <ul>
+      <li><a href="https://alfenas.mg.leg.br/vereadores" target="_blank" rel="noopener">Câmara Municipal de Alfenas: vereadores</a></li>
+      <li><a href="https://alfenas.mg.leg.br/vereadores/mesa-diretora" target="_blank" rel="noopener">Câmara: Mesa Diretora</a></li>
+      <li><a href="https://sapl.alfenas.mg.leg.br/materia/pesquisar-materia" target="_blank" rel="noopener">SAPL: projetos de lei</a></li>
+      <li><a href="https://www.alfenas.mg.gov.br/noticias/prefeitos-e-vereadores-de-alfenas-e-regiao-sao-diplomados-no-forum-milton-campos-" target="_blank" rel="noopener">Prefeitura: diplomação do prefeito e do vice</a></li>
+      <li><a href="https://correiodosul.com/regiao/prefeito-e-vice-de-alfenas-tomam-posse-para-o-mandato-2025-a-2028/" target="_blank" rel="noopener">Correio do Sul: posse 2025–2028</a></li>
+      <li><a href="https://www.alfenas.mg.leg.br/noticias/vereador-pedro-alencar-azevedo-pedrinho-minasacontece-tem-mandato-cassado-por-quebra-de-decoro-parla" target="_blank" rel="noopener">Câmara: cassação de Pedrinho Minas Acontece</a></li>
+      <li><a href="https://divulgacandcontas.tse.jus.br" target="_blank" rel="noopener">TSE DivulgaCand: candidaturas e planos de governo</a></li>
+    </ul>
+    <p>Alfenas Cobra é uma iniciativa independente, sem ligação com a Prefeitura, a Câmara ou partidos. Viu um erro? Mande uma mensagem no Instagram.</p>
+  </footer>
+</main>
+
+<script>
+  const buttons = document.querySelectorAll('.filters button');
+  const cards = document.querySelectorAll('#vereadores .card');
+  const empty = document.getElementById('vazio');
+  buttons.forEach(b => b.addEventListener('click', () => {
+    const f = b.dataset.f;
+    buttons.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    let shown = 0;
+    cards.forEach(c => {
+      const ok = f === 'todos' || (c.dataset.t || '').split(' ').includes(f);
+      c.hidden = !ok; if (ok) shown++;
+    });
+    empty.hidden = shown > 0;
+  }));
+</script>
+</body>
+</html>
